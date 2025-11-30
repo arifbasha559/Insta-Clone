@@ -70,7 +70,7 @@ const InstagramProfileScreen = ({ profileData = defaultProfileData }) => {
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-black">
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle="light-content" />
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* --- Header --- */}
         <View className="flex-row items-center justify-between px-4 py-2 border-b border-gray-100 dark:border-gray-800">
@@ -79,8 +79,8 @@ const InstagramProfileScreen = ({ profileData = defaultProfileData }) => {
             <AntDesign name="plus" size={24} color="white" className="dark:text-white" />
           </TouchableOpacity>
           <View className="flex-row items-center">
-            <Text className="text-xl font-bold text-black dark:text-white mr-1 gap-2 flex items-center justify-center">
-              {profileData.username}<AntDesign name="down" size={16} color="white" />
+            <Text className="text-xl font-bold text-black dark:text-white mr-1 gap-20 flex items-center justify-center">
+              {profileData.username}{"\t\t"} <AntDesign name="down" size={16} color="white" />
             </Text>
             <Feather name="chevron-down" size={16} color="black" className="dark:text-white" />
           </View>

@@ -1,16 +1,17 @@
-import { View, Text } from 'react-native'
+import { View, Text, TouchableOpacity } from 'react-native'
 import React from 'react'
 import { Link } from 'expo-router'
 import { Image, ImageBackground } from 'expo-image'
 import prof from '../assets/images/highlight.png'
 import storybg from '../assets/images/storybg.png'
-const Story = ({ profile, IsSeen, Url }) => {
+const Story = ({ item }) => {
+    
     return (
-        <Link href={`/Story/${Url}`} className='overflow-hidden mr-1 '>
+        <TouchableOpacity  className='overflow-hidden mr-1 '>
             <View>
 
                 <ImageBackground
-                    source={!IsSeen ? storybg : null}
+                    source={storybg}
                     style={{
                         width: 90,
                         height: 90,
@@ -23,7 +24,7 @@ const Story = ({ profile, IsSeen, Url }) => {
                 ><View className='justify-center items-center w-full h-full bg-black rounded-full'>
 
                         <Image
-                            source={profile || prof}
+                            source={{ uri: item.userImageURL }}
                             style={{
                                 width: "90%",
                                 height: '90%',
@@ -31,10 +32,11 @@ const Story = ({ profile, IsSeen, Url }) => {
                             }}
                         />
                     </View>
+                   
                 </ImageBackground>
-                <Text className='text-white text-center'>UserName</Text>
+                <Text className='text-white text-center text-nowrap'>{item?.user.slice(0, 9)}</Text>
             </View>
-        </Link>
+        </TouchableOpacity>
 
     )
 }

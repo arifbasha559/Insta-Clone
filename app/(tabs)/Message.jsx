@@ -1,21 +1,15 @@
 import { AntDesign, Feather, Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { View, Text, Image, FlatList, TouchableOpacity, StatusBar } from 'react-native';
-// Removed useColorScheme
 import { SafeAreaView } from 'react-native-safe-area-context';
-// Assuming 'prof' is the local import for the highlight placeholder image
 import prof from '../../assets/images/highlight.png'
 
-// --- Static Theme Variables ---
 const ICON_COLOR = 'white';
 const TEXT_COLOR = 'white';
-// Background is set via the root View/SafeAreaView className
 
-// --- 1. MessageListItem Component (Tuned for IG style) ---
 const MessageListItem = ({ item }) => (
-  <TouchableOpacity className="flex-row items-center p-3 active:bg-gray-900"> {/* Use static dark active background */}
+  <TouchableOpacity className="flex-row items-center p-3 active:bg-gray-900"> 
 
-    {/* Profile Picture Container with Status Dot */}
     <View className="relative mr-3 ">
       <Image
         source={prof}
@@ -27,8 +21,6 @@ const MessageListItem = ({ item }) => (
         <View className="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-red-500 border-2 border-black" />
       )}
     </View>
-
-    {/* Text Content */}
     <View className="flex-1 justify-center">
       <Text className="text-base font-semibold text-white">
         {item.user.name}
@@ -40,7 +32,6 @@ const MessageListItem = ({ item }) => (
         >
           {item.lastMessage}
         </Text>
-        {/* Separator dot */}
         <Text className="text-gray-400 mx-1">•</Text>
         <Text className="text-xs text-gray-400">
           {item.time}
@@ -48,12 +39,10 @@ const MessageListItem = ({ item }) => (
       </View>
     </View>
 
-    {/* Unread Indicator */}
     {item.unreadCount > 0 && (
       <View className="w-2 h-2 rounded-full bg-blue-500 mr-2" />
     )}
 
-    {/* Camera Icon Button (IG style) */}
     <TouchableOpacity className="p-2 ml-2">
       <Feather name="camera" size={24} color={ICON_COLOR} />
     </TouchableOpacity>
@@ -86,44 +75,43 @@ const Notes = () => {
 
 // --- 2. Main Screen Component ---
 const InstagramDMInboxScreen = () => {
-  // Colors are now statically defined or use classes that default to dark
   const iconColor = ICON_COLOR;
   const textColor = TEXT_COLOR;
 
   return (
-    <SafeAreaView className="flex-1 bg-black"> {/* Set root background to BLACK */}
+    <SafeAreaView className="flex-1 bg-black"> 
       <StatusBar barStyle={'light-content'} />
 
-      {/* --- Header (FIXED: Tightly wrapped AntDesign icon) --- */}
       <View className="flex-row items-center justify-between p-3 border-b border-gray-800">
 
-        {/* Back Button (Placeholder) */}
         <TouchableOpacity className="p-1">
-          <Text className="text-3xl invisible text-white"> {/* Set text to white */}
-            a
-          </Text>
+          <Text className="text-3xl invisible text-white">a</Text>
         </TouchableOpacity>
 
-        {/* Title/Username */}
-        <Text className="text-xl font-bold text-white" style={{ color: textColor }}>
-          expo_dev <AntDesign name="down" size={16} color={iconColor} />
-        </Text>
+        <View className="flex-row items-center">
+          <Text className="text-xl font-bold text-white">expo_dev</Text>
+          <AntDesign
+            name="down"
+            size={16}
+            color={iconColor}
+            style={{ marginLeft: 6 }}
+          />
+        </View>
 
-        {/* New Message Icon (Placeholder for Edit/Write icon) */}
         <TouchableOpacity className="p-1">
           <Ionicons name="create-outline" size={24} color={iconColor} />
         </TouchableOpacity>
+
       </View>
 
-      {/* --- Search Bar Placeholder --- */}
+
       <View className="p-3">
         <View className="bg-gray-800 rounded-lg p-2 flex-row items-center">
-          <Text className="text-gray-400 mr-2">🔍</Text>
+          <Text className="text-gray-400 mr-2">{'🔍'}</Text>
           <Text className="text-gray-400">Search</Text>
         </View>
       </View>
 
-      {/* --- Notes Section (Horizontal Scroll) --- */}
       <View className="p-3 border-b border-gray-800">
         <FlatList
           data={defaultDMData}
@@ -135,12 +123,10 @@ const InstagramDMInboxScreen = () => {
         />
       </View>
 
-      {/* --- Messages/Requests Toggle --- */}
       <View className="flex-row items-center justify-between p-3">
         <Text className="font-semibold text-white">Messages</Text><Text className="text-blue-500 ">Requests</Text>
       </View>
 
-      {/* --- Messages List --- */}
       <FlatList
         data={defaultDMData}
         keyExtractor={(item) => item.id}
@@ -153,7 +139,6 @@ const InstagramDMInboxScreen = () => {
 export default InstagramDMInboxScreen;
 
 
-// --- 3. Default Dummy Data (Unchanged) ---
 const defaultDMData = [
   {
     id: '1',
